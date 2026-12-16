@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deslizador con burbuja</title>
+    <link rel="stylesheet" href="slider_bubble.css">
+</head>
+
+<body>
+    <div class="panel">
+        <label class="slider" style="--accent: #ff6b6b">
+            <span class="slider__name">Volumen</span>
+            <input type="range" min="0" max="100" value="65">
+            <output class="slider__bubble"></output>
+        </label>
+        <label class="slider" style="--accent: #4ecdc4">
+            <span class="slider__name">Brillo</span>
+            <input type="range" min="0" max="100" value="40">
+            <output class="slider__bubble"></output>
+        </label>
+        <label class="slider" style="--accent: #ffd166">
+            <span class="slider__name">Temperatura</span>
+            <input type="range" min="16" max="30" value="22" data-unit="°">
+            <output class="slider__bubble"></output>
+        </label>
+    </div>
+
+    <script>
+        // Solo pasa el porcentaje al CSS (--pct) y escribe el valor en la burbuja.
+        document.querySelectorAll('.slider input').forEach((input) => {
+            const bubble = input.nextElementSibling
+            const update = () => {
+                const pct = (input.value - input.min) / (input.max - input.min) * 100
+                input.parentElement.style.setProperty('--pct', pct)
+                bubble.textContent = input.value + (input.dataset.unit || '')
+            }
+            input.addEventListener('input', update)
+            update()
+        })
+    </script>
+</body>
+
+</html>

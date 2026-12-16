@@ -1,0 +1,111 @@
+/* Cuatro barras de progreso solo con CSS. El ancho de cada una sale de --value (0 a 100). */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f4f1ea;
+    font-family: system-ui, sans-serif;
+    color: #2d2a32;
+}
+
+.list {
+    display: grid;
+    gap: 1.8rem;
+    width: min(460px, 85vw);
+}
+
+.item__head {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: .5rem;
+    font-size: .9rem;
+}
+
+.bar {
+    --value: 50;
+    --h: 14px;
+    height: var(--h);
+    border-radius: var(--h);
+    background: #e3ddd1;
+    overflow: hidden;
+    box-shadow: inset 0 1px 3px rgb(0 0 0 / .12);
+}
+
+/* La parte rellena entra desde 0 hasta su valor al cargar la página. */
+.bar > span {
+    display: block;
+    height: 100%;
+    width: calc(var(--value) * 1%);
+    border-radius: inherit;
+    animation: fill 1.4s cubic-bezier(.22, 1, .36, 1) both;
+}
+
+@keyframes fill {
+    from { width: 0; }
+}
+
+/* 1. Rayas diagonales que se desplazan sin parar. */
+.bar--stripes > span {
+    background:
+        repeating-linear-gradient(-45deg, rgb(255 255 255 / .25) 0 10px, transparent 10px 20px),
+        #6c63ff;
+    background-size: 28px 28px, auto;
+    animation: fill 1.4s cubic-bezier(.22, 1, .36, 1) both, stripes .8s linear infinite;
+}
+
+@keyframes stripes {
+    to { background-position: 28px 0, 0 0; }
+}
+
+/* 2. Un reflejo de luz que cruza la barra cada pocos segundos. */
+.bar--shine > span {
+    position: relative;
+    background: #2ec4b6;
+}
+
+.bar--shine > span::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, rgb(255 255 255 / .6) 50%, transparent 80%);
+    translate: -100% 0;
+    animation: shine 2.4s ease-in-out 1.4s infinite;
+}
+
+@keyframes shine {
+    60%, 100% { translate: 100% 0; }
+}
+
+/* 3. Degradado de varios colores que se mueve dentro de la barra. */
+.bar--rainbow > span {
+    background: linear-gradient(90deg, #ff5f6d, #ffc371, #47cf73, #3fa7ff, #b266ff, #ff5f6d);
+    background-size: 300% 100%;
+    animation: fill 1.4s cubic-bezier(.22, 1, .36, 1) both, slide 4s linear infinite;
+}
+
+@keyframes slide {
+    to { background-position: 300% 0; }
+}
+
+/* 4. Sin porcentaje: un tramo de color que va y viene. */
+.bar--indeterminate > span {
+    width: 35%;
+    background: #ff8c42;
+    animation: travel 1.3s ease-in-out infinite alternate;
+}
+
+@keyframes travel {
+    from { translate: -20% 0; }
+    to { translate: 205% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .bar > span,
+    .bar > span::after {
+        animation: none !important;
+    }
+
+    .bar--indeterminate > span { width: 100%; opacity: .5; }
+}

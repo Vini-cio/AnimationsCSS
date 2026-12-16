@@ -42,3 +42,11 @@ body {
 .button:hover::before { /* Regla para aplicar estilos al elemento */
     width: 150%; /* Establecemos el ancho del elemento 150% del ancho del contenedor padre */
 }
+
+/* Si el sistema pide menos movimiento, el cambio es instantáneo */
+@media (prefers-reduced-motion: reduce) {
+    .button,
+    .button::before {
+        transition: none;
+    }
+}

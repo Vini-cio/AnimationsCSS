@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teclado mecánico</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <main class="desk">
+        <div class="screen" aria-live="polite">
+            <span class="screen__text">Escribe con tu teclado…</span><span class="screen__caret"></span>
+        </div>
+
+        <!-- Las teclas las genera script.js a partir de una tabla con el ancho de cada una. -->
+        <div class="keyboard" aria-hidden="true">
+            <div class="keyboard__led"></div>
+            <div class="keyboard__keys"></div>
+        </div>
+
+        <p class="hint">Pulsa teclas de verdad o haz clic sobre ellas</p>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

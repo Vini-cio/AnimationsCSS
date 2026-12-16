@@ -1,0 +1,117 @@
+/* Formulario con etiquetas que suben al escribir y una línea que crece desde el centro.
+   Si el correo no es válido, el campo se pone rojo y tiembla (solo después de tocarlo). */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: linear-gradient(135deg, #fbe3e8, #e3ecfb);
+    font-family: system-ui, sans-serif;
+    color: #2b2440;
+}
+
+.card {
+    --accent: #7c5cff;
+    --error: #e5484d;
+    display: grid;
+    gap: 1.9rem;
+    width: min(380px, 85vw);
+    padding: 2.4rem 2.2rem 2.2rem;
+    border-radius: 1.2rem;
+    background: #fff;
+    box-shadow: 0 25px 60px rgb(60 40 120 / .15);
+}
+
+.card h1 {
+    margin: 0 0 .3rem;
+    font-size: 1.5rem;
+}
+
+.field {
+    position: relative;
+    display: grid;
+}
+
+.field input,
+.field textarea {
+    border: none;
+    border-bottom: 2px solid transparent;   /* deja sitio a las líneas del fondo */
+    padding: 1.1rem 0 .45rem;
+    font: inherit;
+    color: inherit;
+    background: transparent;
+    outline: none;
+    resize: none;
+}
+
+/* Dos capas de fondo en el hueco del borde: arriba la línea de color (ancho 0, centrada,
+   se expande al enfocar) y debajo la línea gris de siempre. */
+.field input,
+.field textarea {
+    background:
+        linear-gradient(var(--line, var(--accent)) 0 0) no-repeat 50% 100% / 0% 2px border-box,
+        linear-gradient(#d9d4e6 0 0) no-repeat 50% 100% / 100% 2px border-box;
+    transition: background-size .35s ease;
+}
+
+.field :is(input, textarea):focus { background-size: 100% 2px, 100% 2px; }
+
+.field label {
+    position: absolute;
+    left: 0;
+    top: 1.1rem;
+    color: #8a8499;
+    pointer-events: none;
+    transform-origin: left top;
+    transition: translate .25s ease, scale .25s ease, color .25s;
+}
+
+/* Con el campo enfocado o con texto, la etiqueta sube y se hace más pequeña. */
+.field :is(input, textarea):is(:focus, :not(:placeholder-shown)) + label {
+    translate: 0 -1.15rem;
+    scale: .78;
+    color: var(--accent);
+}
+
+.field :is(input, textarea):not(:focus):not(:placeholder-shown) + label { color: #6b6580; }
+
+/* Error: :user-invalid solo se activa cuando el usuario ya ha interactuado con el campo. */
+.field__error {
+    max-height: 0;
+    overflow: hidden;
+    color: var(--error);
+    font-size: .78rem;
+    transition: max-height .25s ease, margin .25s;
+}
+
+.field:has(:user-invalid) { animation: shake .4s; }
+.field:has(:user-invalid) :is(input, textarea) { --line: var(--error); background-size: 100% 2px, 100% 2px; }
+.field:has(:user-invalid) label { color: var(--error) !important; }
+.field:has(:user-invalid) .field__error { max-height: 2rem; margin-top: .35rem; }
+
+@keyframes shake {
+    20%, 60% { translate: -6px 0; }
+    40%, 80% { translate: 6px 0; }
+}
+
+.card button {
+    padding: .85rem;
+    border: none;
+    border-radius: .7rem;
+    background: var(--accent);
+    color: #fff;
+    font: 600 1rem system-ui, sans-serif;
+    cursor: pointer;
+    transition: translate .15s, box-shadow .15s;
+}
+
+.card button:hover {
+    translate: 0 -2px;
+    box-shadow: 0 8px 20px rgb(124 92 255 / .35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .field input, .field textarea, .field label, .field__error, .card button { transition: none; }
+    .field:has(:user-invalid) { animation: none; }
+}
