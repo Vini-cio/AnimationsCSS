@@ -1,0 +1,158 @@
+/* Teclado mecánico: carcasa con relieve, teclas que se hunden al pulsarlas y una luz que
+   parpadea en cada pulsación. Las teclas se colocan en un grid de 15 unidades por fila. */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(ellipse at top, #3a3f4b, #1b1d23 70%);
+    font-family: ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+    color: #e9e4d8;
+}
+
+.desk {
+    --u: clamp(26px, 5vw, 52px);   /* tamaño de una tecla normal */
+    --gap: calc(var(--u) * .1);
+    display: grid;
+    justify-items: center;
+    gap: 1.6rem;
+}
+
+/* Pantalla con el texto que escribes. */
+.screen {
+    width: calc(var(--u) * 11);
+    padding: .9rem 1.2rem;
+    border-radius: .8rem;
+    background: #0d1a12;
+    box-shadow: inset 0 2px 10px rgb(0 0 0 / .7), 0 0 0 3px #2a2e36;
+    font: 600 clamp(.9rem, 2vw, 1.3rem) ui-monospace, monospace;
+    color: #7dffb0;
+    text-shadow: 0 0 8px rgb(125 255 176 / .6);
+    white-space: pre;
+    overflow: hidden;
+}
+
+.screen__caret {
+    display: inline-block;
+    width: .6em;
+    height: 1.1em;
+    margin-left: 2px;
+    vertical-align: text-bottom;
+    background: currentColor;
+    animation: caret 1s steps(1) infinite;
+}
+
+@keyframes caret {
+    50% { opacity: 0; }
+}
+
+/* Carcasa. */
+.keyboard {
+    position: relative;
+    padding: calc(var(--u) * .45) calc(var(--u) * .35) calc(var(--u) * .35);
+    border-radius: calc(var(--u) * .35);
+    background: linear-gradient(180deg, #4b505c, #33363e);
+    box-shadow:
+        0 calc(var(--u) * .25) 0 #23252b,
+        0 calc(var(--u) * .5) calc(var(--u) * .8) rgb(0 0 0 / .55),
+        inset 0 1px 0 rgb(255 255 255 / .15);
+}
+
+/* Pequeño LED de la carcasa que parpadea con cada pulsación (ver .keyboard:has(.down)). */
+.keyboard__led {
+    position: absolute;
+    top: calc(var(--u) * .17);
+    right: calc(var(--u) * .5);
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #3d4d43;
+    transition: background .15s, box-shadow .15s;
+}
+
+.keyboard:has(.down) .keyboard__led {
+    background: #7dffb0;
+    box-shadow: 0 0 8px #7dffb0;
+}
+
+.keyboard__keys {
+    display: grid;
+    grid-template-columns: repeat(60, calc((var(--u) * 15 + var(--gap) * 14) / 60));
+    column-gap: 0;
+    row-gap: var(--gap);
+}
+
+/* El ancho (columnas del grid) lo pone script.js según la tecla. */
+.key {
+    --cap: #e9e4d8;
+    --side: #b9b2a2;
+    --ink: #3a3631;
+    height: var(--u);
+    margin-right: var(--gap);
+    display: grid;
+    place-items: center;
+    border-radius: calc(var(--u) * .14);
+    background: linear-gradient(180deg, color-mix(in srgb, var(--cap) 92%, #fff), var(--cap));
+    color: var(--ink);
+    font-size: calc(var(--u) * .3);
+    font-weight: 600;
+    box-shadow:
+        0 calc(var(--u) * .1) 0 var(--side),
+        0 calc(var(--u) * .14) calc(var(--u) * .12) rgb(0 0 0 / .4);
+    translate: 0 0;
+    user-select: none;
+    cursor: pointer;
+    transition: translate .06s, box-shadow .06s, filter .2s;
+}
+
+.key:last-child,
+.key[data-code="Backspace"],
+.key[data-code="Backslash"],
+.key[data-code="Enter"],
+.key[data-code="ShiftRight"],
+.key[data-code="ControlRight"] { margin-right: 0; }
+
+.key.mod {
+    --cap: #8e939e;
+    --side: #646873;
+    --ink: #f4f1ea;
+    font-size: calc(var(--u) * .22);
+}
+
+.key.accent {
+    --cap: #f08a4b;
+    --side: #b85e29;
+    --ink: #fff;
+    font-size: calc(var(--u) * .22);
+}
+
+.key.space { --cap: #d9d3c4; --side: #a9a291; }
+
+/* Pulsada: baja la tecla y se aplasta la sombra lateral. */
+.key.down {
+    translate: 0 calc(var(--u) * .08);
+    box-shadow:
+        0 calc(var(--u) * .02) 0 var(--side),
+        0 calc(var(--u) * .03) calc(var(--u) * .05) rgb(0 0 0 / .4);
+    filter: brightness(.95);
+}
+
+/* Destello de color en la tecla al pulsarla. */
+.key.ripple { animation: glow .6s ease-out; }
+
+@keyframes glow {
+    0% { filter: brightness(1.25) drop-shadow(0 0 calc(var(--u) * .25) #ffd29a); }
+    100% { filter: none; }
+}
+
+.hint {
+    margin: 0;
+    font-size: .85rem;
+    opacity: .55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .key, .keyboard__led { transition: none; }
+    .key.ripple, .screen__caret { animation: none; }
+}

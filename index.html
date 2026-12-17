@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Animaciones CSS · Galería</title>
+    <meta name="description" content="Colección de animaciones y componentes hechos con HTML y CSS, con algo de JavaScript donde aporta.">
+    <link rel="stylesheet" href="gallery.css">
+</head>
+
+<body>
+    <header class="hero">
+        <h1>Animaciones <span>CSS</span></h1>
+        <p>Componentes y efectos hechos con HTML y CSS (y un poco de JavaScript donde aporta).
+            Cada tarjeta es una vista previa en vivo: pruébala aquí mismo o ábrela a pantalla completa.</p>
+        <a class="hero__repo" href="https://github.com/Vini-cio/AnimationsCSS">Ver el repositorio en GitHub</a>
+    </header>
+
+    <main class="grid">
+        <!-- Cada tarjeta se genera desde la lista de script de abajo. -->
+    </main>
+
+    <footer class="footer">
+        Hecho por <a href="https://github.com/Vini-cio">Vini-cio</a> · Licencia MIT
+    </footer>
+
+    <template id="card">
+        <article class="card">
+            <div class="card__preview">
+                <iframe loading="lazy" tabindex="-1"></iframe>
+            </div>
+            <div class="card__body">
+                <span class="card__tag"></span>
+                <h2 class="card__title"></h2>
+                <p class="card__text"></p>
+                <div class="card__links">
+                    <a class="card__open">Abrir</a>
+                    <a class="card__code">Código</a>
+                </div>
+            </div>
+        </article>
+    </template>
+
+    <script>
+        const REPO = 'https://github.com/Vini-cio/AnimationsCSS/tree/main/'
+
+        // [archivo, carpeta para "Código", categoría, título, descripción]
+        const ITEMS = [
+            ['buttons/button_skew.html', 'buttons', 'Botones', 'Botón skew',
+                'El fondo se expande en diagonal desde el centro al pasar el ratón.'],
+            ['text/writer_effect.html', 'text', 'Texto', 'Máquina de escribir',
+                'El texto aparece letra a letra con un cursor que parpadea, solo con CSS.'],
+            ['text/floating_label.html', 'text', 'Formularios', 'Etiquetas flotantes',
+                'La etiqueta sube al escribir, la línea crece desde el centro y los errores tiemblan.'],
+            ['bars/slider_bubble.html', 'bars', 'Controles', 'Slider con burbuja',
+                'Barras de rango con relleno en degradado y una burbuja que sigue al control.'],
+            ['bars/progress_bars.html', 'bars', 'Barras', 'Barras de progreso',
+                'Rayas, brillo, arcoíris e indeterminada: cuatro estilos solo con CSS.'],
+            ['bars/equalizer.html', 'bars', 'Barras', 'Ecualizador',
+                'Barras que rebotan a distinto ritmo; se pausan con un botón gracias a :has().'],
+            ['toggle/day_night_toggle.html', 'toggle', 'Controles', 'Interruptor día / noche',
+                'El sol se vuelve luna, la nube se aparta y aparecen las estrellas.'],
+            ['keyboard/index.html', 'keyboard', 'Interactivo', 'Teclado mecánico',
+                'Un teclado 60 % en español que reacciona a tus teclas reales y a los clics.'],
+            ['periodic_table/index.html', 'periodic_table', 'Interactivo', 'Tabla periódica',
+                'Los 118 elementos con ficha de detalle y leyenda que resalta cada familia.'],
+        ]
+
+        const grid = document.querySelector('.grid')
+        const template = document.querySelector('#card')
+
+        for (const [file, folder, tag, title, text] of ITEMS) {
+            const card = template.content.cloneNode(true)
+            const frame = card.querySelector('iframe')
+            frame.src = file
+            frame.title = `Vista previa: ${title}`
+            card.querySelector('.card__tag').textContent = tag
+            card.querySelector('.card__title').textContent = title
+            card.querySelector('.card__text').textContent = text
+            card.querySelector('.card__open').href = file
+            card.querySelector('.card__code').href = REPO + folder
+            grid.append(card)
+        }
+    </script>
+</body>
+
+</html>

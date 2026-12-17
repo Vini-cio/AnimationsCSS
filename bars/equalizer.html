@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ecualizador</title>
+    <link rel="stylesheet" href="equalizer.css">
+</head>
+
+<body>
+    <div class="player">
+        <!-- Cada barra tiene su propio retraso (--d) y altura máxima (--h). -->
+        <div class="equalizer" aria-hidden="true">
+            <span style="--d: .0s; --h: 70%"></span>
+            <span style="--d: .3s; --h: 95%"></span>
+            <span style="--d: .6s; --h: 55%"></span>
+            <span style="--d: .15s; --h: 85%"></span>
+            <span style="--d: .45s; --h: 100%"></span>
+            <span style="--d: .75s; --h: 65%"></span>
+            <span style="--d: .2s; --h: 90%"></span>
+            <span style="--d: .5s; --h: 60%"></span>
+            <span style="--d: .05s; --h: 80%"></span>
+            <span style="--d: .35s; --h: 75%"></span>
+            <span style="--d: .65s; --h: 50%"></span>
+            <span style="--d: .25s; --h: 88%"></span>
+        </div>
+        <label class="play">
+            <input type="checkbox" checked>
+            <span class="play__pause">Pausar</span>
+            <span class="play__resume">Reproducir</span>
+        </label>
+    </div>
+</body>
+
+</html>
