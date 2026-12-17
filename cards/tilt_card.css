@@ -1,0 +1,164 @@
+/* Tarjeta que se inclina hacia el ratón con un reflejo de luz que lo sigue.
+   --rx / --ry: giro en grados. --mx / --my: posición del reflejo. Las pone el script del HTML. */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle at 30% 20%, #312e81, #0b0b1a 65%);
+    font-family: system-ui, sans-serif;
+    color: #fff;
+}
+
+.scene {
+    display: grid;
+    justify-items: center;
+    gap: 1.5rem;
+    perspective: 1000px;
+}
+
+.tilt {
+    --rx: 0deg;
+    --ry: 0deg;
+    --mx: 50%;
+    --my: 50%;
+    position: relative;
+    width: 340px;
+    aspect-ratio: 1.586;          /* proporción de una tarjeta bancaria */
+    padding: 1.4rem 1.5rem;
+    box-sizing: border-box;
+    border-radius: 18px;              /* sin overflow: hidden, que aplanaría el 3D */
+    background:
+        radial-gradient(circle at 100% 0%, #f472b6aa, transparent 50%),
+        radial-gradient(circle at 0% 100%, #22d3eeaa, transparent 55%),
+        linear-gradient(135deg, #4f46e5, #7c3aed);
+    box-shadow:
+        0 30px 60px -20px #000c,
+        inset 0 0 0 1px #ffffff30;
+    transform: rotateX(var(--rx)) rotateY(var(--ry));
+    transform-style: preserve-3d;
+    transition: transform .5s cubic-bezier(.2, .8, .2, 1);
+    animation: float 5s ease-in-out infinite;
+}
+
+.tilt:hover {
+    transition-duration: .08s;    /* sigue al ratón casi sin retraso */
+    animation-play-state: paused;
+}
+
+/* Reflejo: un círculo de luz centrado donde está el ratón. */
+.tilt__glare {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: radial-gradient(circle at var(--mx) var(--my), #ffffff38, transparent 50%);
+    opacity: 0;
+    transition: opacity .3s;
+    pointer-events: none;
+}
+
+.tilt:hover .tilt__glare { opacity: 1; }
+
+/* Los elementos interiores "flotan" a distinta altura (translateZ) para dar profundidad. */
+.tilt__chip {
+    position: absolute;
+    top: 3.2rem;
+    left: 1.5rem;
+    width: 44px;
+    height: 34px;
+    border-radius: 7px;
+    background:
+        linear-gradient(90deg, transparent 45%, #0003 45% 55%, transparent 55%),
+        linear-gradient(transparent 45%, #0003 45% 55%, transparent 55%),
+        linear-gradient(135deg, #fde68a, #d97706);
+    transform: translateZ(30px);
+}
+
+.tilt__brand {
+    position: absolute;
+    top: 1.3rem;
+    left: 1.5rem;
+    font-size: .8rem;
+    font-weight: 800;
+    letter-spacing: .2em;
+    transform: translateZ(25px);
+}
+
+.tilt__number {
+    position: absolute;
+    top: 52%;
+    left: 1.5rem;
+    margin: 0;
+    font-family: ui-monospace, monospace;
+    font-size: 1.15rem;
+    letter-spacing: .12em;
+    text-shadow: 0 2px 4px #0005;
+    transform: translateZ(40px);
+}
+
+.tilt__footer {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 1.5rem;
+    display: flex;
+    gap: 2rem;
+    font-size: .85rem;
+    font-weight: 600;
+    transform: translateZ(30px);
+}
+
+.tilt__footer small {
+    display: block;
+    font-size: .6rem;
+    font-weight: 400;
+    opacity: .7;
+    text-transform: uppercase;
+}
+
+/* Icono de pago sin contacto: tres arcos (bordes de círculos recortados) que se encienden en cadena. */
+.tilt__wave {
+    position: absolute;
+    right: 1.5rem;
+    bottom: 1.3rem;
+    width: 30px;
+    height: 30px;
+    transform: translateZ(35px);
+}
+
+.tilt__wave i {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    border: 3px solid #fff;
+    border-color: #fff #fff transparent transparent;   /* solo la parte derecha del círculo */
+    border-radius: 50%;
+    rotate: 45deg;
+    opacity: .5;
+    animation: wave 1.8s ease-in-out infinite;
+}
+
+.tilt__wave i:nth-child(1) { width: 10px; height: 10px; margin: -8px 0 0 -6px; }
+.tilt__wave i:nth-child(2) { width: 20px; height: 20px; margin: -13px 0 0 -11px; animation-delay: .2s; }
+.tilt__wave i:nth-child(3) { width: 30px; height: 30px; margin: -18px 0 0 -16px; animation-delay: .4s; }
+
+@keyframes wave {
+    0%, 100% { opacity: .45; }
+    30% { opacity: 1; }
+}
+
+.tip {
+    margin: 0;
+    color: #a5b4fc;
+    font-size: .85rem;
+}
+
+@keyframes float {
+    0%, 100% { translate: 0 0; }
+    50% { translate: 0 -8px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tilt, .tilt__wave i { animation: none; transition: none; }
+    .tilt__glare { transition: none; }
+}

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Notificaciones toast</title>
+    <link rel="stylesheet" href="toasts.css">
+</head>
+
+<body>
+    <main class="panel">
+        <h1>Notificaciones</h1>
+        <p>Pulsa un botón para lanzar un aviso. Se cierran solos, o con la ✕. Pasa el ratón por encima para pausarlos.</p>
+        <div class="buttons">
+            <button data-type="success">Éxito</button>
+            <button data-type="error">Error</button>
+            <button data-type="info">Info</button>
+            <button data-type="warning">Aviso</button>
+        </div>
+    </main>
+
+    <!-- Aquí se apilan los avisos. aria-live hace que los lectores de pantalla los lean. -->
+    <section class="toasts" aria-live="polite"></section>
+
+    <script>
+        const MESSAGES = {
+            success: ['✓', 'Guardado', 'Los cambios se guardaron correctamente.'],
+            error: ['✕', 'Error', 'No se pudo conectar con el servidor.'],
+            info: ['i', 'Novedad', 'Hay una nueva versión disponible.'],
+            warning: ['!', 'Cuidado', 'Tu sesión caduca en 5 minutos.'],
+        }
+        const DURATION = 4000
+        const stack = document.querySelector('.toasts')
+
+        function toast(type) {
+            const [icon, title, text] = MESSAGES[type]
+            const el = document.createElement('div')
+            el.className = `toast ${type}`
+            el.style.setProperty('--duration', `${DURATION}ms`)
+            el.innerHTML = `
+                <span class="toast__icon">${icon}</span>
+                <div><strong>${title}</strong><p>${text}</p></div>
+                <button class="toast__close" aria-label="Cerrar">✕</button>
+                <span class="toast__bar"></span>`
+            stack.prepend(el)
+
+            // Se cierra cuando la barra de tiempo termina (así se pausa junto con ella al pasar el ratón).
+            el.querySelector('.toast__bar').addEventListener('animationend', () => close(el))
+            el.querySelector('.toast__close').addEventListener('click', () => close(el))
+        }
+
+        function close(el) {
+            if (el.classList.contains('leaving')) return
+            el.classList.add('leaving')
+            // Cuando acaba la animación de salida se quita del DOM (o al momento, si no hay animación).
+            const remove = () => el.remove()
+            el.addEventListener('animationend', (e) => { if (e.target === el) remove() })
+            if (getComputedStyle(el).animationName === 'none') remove()
+        }
+
+        document.querySelector('.buttons').addEventListener('click', (e) => {
+            const type = e.target.dataset.type
+            if (type) toast(type)
+        })
+
+        // Unos avisos de ejemplo al abrir la página.
+        toast('info')
+        setTimeout(() => toast('success'), 400)
+    </script>
+</body>
+
+</html>

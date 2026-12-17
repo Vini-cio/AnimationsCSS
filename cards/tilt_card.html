@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjeta 3D con inclinación</title>
+    <link rel="stylesheet" href="tilt_card.css">
+</head>
+
+<body>
+    <main class="scene">
+        <!-- El script solo escribe la posición del ratón en variables CSS; todo el efecto está en el CSS. -->
+        <article class="tilt">
+            <div class="tilt__glare"></div>
+            <span class="tilt__chip"></span>
+            <span class="tilt__brand">VINI · CARD</span>
+            <p class="tilt__number">•••• •••• •••• 0917</p>
+            <div class="tilt__footer">
+                <span><small>Titular</small>Ana López</span>
+                <span><small>Caduca</small>09/29</span>
+            </div>
+            <span class="tilt__wave" aria-hidden="true"><i></i><i></i><i></i></span>
+        </article>
+        <p class="tip">Mueve el ratón sobre la tarjeta</p>
+    </main>
+
+    <script>
+        const card = document.querySelector('.tilt')
+        const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+        card.addEventListener('pointermove', (e) => {
+            if (reduceMotion) return
+            const r = card.getBoundingClientRect()
+            const x = (e.clientX - r.left) / r.width    // 0 a 1
+            const y = (e.clientY - r.top) / r.height
+            card.style.setProperty('--rx', `${(0.5 - y) * 22}deg`)
+            card.style.setProperty('--ry', `${(x - 0.5) * 26}deg`)
+            card.style.setProperty('--mx', `${x * 100}%`)
+            card.style.setProperty('--my', `${y * 100}%`)
+        })
+
+        // Al salir, vuelve a su sitio (la transición del CSS lo hace suave).
+        card.addEventListener('pointerleave', () => {
+            for (const v of ['--rx', '--ry', '--mx', '--my']) card.style.removeProperty(v)
+        })
+    </script>
+</body>
+
+</html>

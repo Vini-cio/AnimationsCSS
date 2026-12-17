@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acordeón de preguntas frecuentes</title>
+    <link rel="stylesheet" href="accordion.css">
+</head>
+
+<body>
+    <main class="faq">
+        <h1>Preguntas frecuentes</h1>
+
+        <!-- Cada pregunta es un botón con aria-expanded; el panel se abre animando su altura con grid. -->
+        <div class="item">
+            <h2><button aria-expanded="true">¿Necesito saber JavaScript para usar estas animaciones?</button></h2>
+            <div class="panel">
+                <div>
+                    <p>No. La mayoría son solo HTML y CSS. Este acordeón usa unas pocas líneas de JavaScript para
+                        marcar qué pregunta está abierta, y la animación la hace el CSS.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <h2><button aria-expanded="false">¿Cómo se anima la altura si es variable?</button></h2>
+            <div class="panel">
+                <div>
+                    <p>El panel es un grid con <code>grid-template-rows: 0fr</code>, que pasa a <code>1fr</code> al abrirse.
+                        Esa transición sí se puede animar, y el contenido puede medir lo que quiera.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <h2><button aria-expanded="false">¿Funciona con el teclado?</button></h2>
+            <div class="panel">
+                <div>
+                    <p>Sí. Las preguntas son botones: se recorren con Tab y se abren con Intro o Espacio.
+                        Los lectores de pantalla anuncian si están abiertas o cerradas.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="item">
+            <h2><button aria-expanded="false">¿Puedo tener varias abiertas a la vez?</button></h2>
+            <div class="panel">
+                <div>
+                    <p>En este ejemplo, al abrir una se cierra la anterior. Para permitir varias, basta con quitar
+                        el bucle que cierra las demás en el script.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        const buttons = document.querySelectorAll('.item button')
+
+        for (const button of buttons) {
+            button.addEventListener('click', () => {
+                const open = button.getAttribute('aria-expanded') === 'true'
+                // Cierra las demás para que solo quede una abierta.
+                for (const other of buttons) other.setAttribute('aria-expanded', 'false')
+                button.setAttribute('aria-expanded', String(!open))
+            })
+        }
+    </script>
+</body>
+
+</html>

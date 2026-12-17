@@ -1,0 +1,146 @@
+/* Skeleton de carga: bloques grises con un brillo que los recorre.
+   Cada bloque .sk contiene el contenido real (.real), oculto hasta que se marca el checkbox. */
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #f1f5f9;
+    font-family: system-ui, sans-serif;
+    color: #0f172a;
+}
+
+.wrap {
+    display: grid;
+    justify-items: center;
+    gap: 1.2rem;
+    padding: 1.5rem;
+}
+
+.switch {
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+    font-size: .9rem;
+    cursor: pointer;
+}
+
+.switch input { accent-color: #6366f1; width: 1rem; height: 1rem; }
+
+.feed {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1.2rem;
+}
+
+.post {
+    display: grid;
+    gap: .55rem;
+    width: 280px;
+    padding: 1rem;
+    border-radius: 14px;
+    background: #fff;
+    box-shadow: 0 8px 24px #0f172a12;
+}
+
+.post__head {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    margin-bottom: .3rem;
+}
+
+.post__who {
+    display: grid;
+    flex: 1;
+    gap: .35rem;
+}
+
+/* ---------- El bloque skeleton ---------- */
+
+.sk {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    border-radius: 6px;
+    background: #e2e8f0;
+}
+
+/* El brillo: una franja clara que cruza de izquierda a derecha. */
+.sk::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(100deg, transparent 20%, #ffffffcc 50%, transparent 80%);
+    translate: -100% 0;
+    animation: shimmer 1.4s ease-in-out infinite;
+}
+
+.line { height: 12px; }
+.line.small { height: 9px; }
+.w30 { width: 30%; } .w40 { width: 40%; } .w50 { width: 50%; }
+.w60 { width: 60%; } .w70 { width: 70%; } .w80 { width: 80%; }
+
+.avatar {
+    flex: none;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+}
+
+.media {
+    height: 140px;
+    border-radius: 10px;
+}
+
+/* El contenido real está dentro, invisible mientras carga. */
+.real {
+    opacity: 0;
+    transition: opacity .4s ease .1s;
+}
+
+.muted { color: #64748b; font-size: .85rem; }
+
+.avatar__img {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border-radius: 50%;
+    background: hsl(var(--hue) 80% 60%);
+    color: #fff;
+    font-size: .8rem;
+    font-weight: 700;
+}
+
+.media__img {
+    display: block;
+    height: 100%;
+    background:
+        radial-gradient(circle at 75% 30%, #fff9 0 12%, transparent 13%),
+        linear-gradient(160deg, hsl(var(--hue) 80% 65%), hsl(calc(var(--hue) + 60) 70% 50%));
+}
+
+/* ---------- Estado "cargado" ---------- */
+
+body:has(#loaded:checked) .sk {
+    height: auto;
+    width: auto;
+    background: transparent;
+    overflow: visible;
+}
+
+body:has(#loaded:checked) .sk::after { display: none; }
+body:has(#loaded:checked) .real { opacity: 1; }
+body:has(#loaded:checked) .media { height: 140px; }
+body:has(#loaded:checked) .avatar { width: 42px; height: 42px; }
+
+@keyframes shimmer {
+    to { translate: 100% 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .sk::after { animation: none; display: none; }
+    .real { transition: none; }
+}

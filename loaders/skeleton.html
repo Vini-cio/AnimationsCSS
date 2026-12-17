@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Skeleton de carga</title>
+    <link rel="stylesheet" href="skeleton.css">
+</head>
+
+<body>
+    <main class="wrap">
+        <!-- El checkbox cambia entre "cargando" y "cargado". El CSS lo detecta con :has(). -->
+        <label class="switch">
+            <input type="checkbox" id="loaded">
+            <span>Mostrar contenido</span>
+        </label>
+
+        <section class="feed" aria-busy="true">
+            <article class="post">
+                <div class="post__head">
+                    <span class="avatar sk">
+                        <span class="real avatar__img" style="--hue: 200">AL</span>
+                    </span>
+                    <div class="post__who">
+                        <span class="sk line w60"><span class="real">Ana López</span></span>
+                        <span class="sk line w40 small"><span class="real muted">hace 5 minutos</span></span>
+                    </div>
+                </div>
+                <div class="sk media"><span class="real media__img" style="--hue: 200"></span></div>
+                <span class="sk line"><span class="real">Hoy probé a hacer un skeleton solo con CSS.</span></span>
+                <span class="sk line w80"><span class="real muted">El brillo recorre los bloques mientras carga.</span></span>
+            </article>
+
+            <article class="post">
+                <div class="post__head">
+                    <span class="avatar sk">
+                        <span class="real avatar__img" style="--hue: 330">MR</span>
+                    </span>
+                    <div class="post__who">
+                        <span class="sk line w50"><span class="real">Marco Ruiz</span></span>
+                        <span class="sk line w30 small"><span class="real muted">hace 1 hora</span></span>
+                    </div>
+                </div>
+                <div class="sk media"><span class="real media__img" style="--hue: 330"></span></div>
+                <span class="sk line"><span class="real">Las animaciones con :has() abren muchas posibilidades.</span></span>
+                <span class="sk line w70"><span class="real muted">Y sin una sola línea de JavaScript.</span></span>
+            </article>
+        </section>
+    </main>
+</body>
+
+</html>
