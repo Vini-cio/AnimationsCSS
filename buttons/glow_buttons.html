@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Botones con brillo</title>
+    <link rel="stylesheet" href="glow_buttons.css">
+</head>
+
+<body>
+    <main class="grid">
+        <figure>
+            <button class="btn border-spin">Borde giratorio</button>
+            <figcaption>Borde con degradado que gira (@property)</figcaption>
+        </figure>
+
+        <figure>
+            <button class="btn neon">Neón</button>
+            <figcaption>Brillo que se enciende al pasar el ratón</figcaption>
+        </figure>
+
+        <figure>
+            <button class="btn shine">Destello</button>
+            <figcaption>Un reflejo cruza el botón</figcaption>
+        </figure>
+
+        <figure>
+            <button class="btn ripple">Onda al pulsar</button>
+            <figcaption>Onda desde el punto donde haces clic</figcaption>
+        </figure>
+
+        <figure>
+            <button class="btn fill">Relleno</button>
+            <figcaption>El color sube desde abajo como un líquido</figcaption>
+        </figure>
+
+        <figure>
+            <button class="btn arrow">Continuar <span aria-hidden="true">→</span></button>
+            <figcaption>La flecha avanza y el botón se expande</figcaption>
+        </figure>
+    </main>
+
+    <script>
+        // Onda al pulsar: crea un círculo en la posición del clic y lo quita al acabar su animación.
+        document.querySelector('.ripple').addEventListener('pointerdown', (e) => {
+            const button = e.currentTarget
+            const r = button.getBoundingClientRect()
+            const wave = document.createElement('span')
+            wave.className = 'wave'
+            wave.style.left = `${e.clientX - r.left}px`
+            wave.style.top = `${e.clientY - r.top}px`
+            button.append(wave)
+            wave.addEventListener('animationend', () => wave.remove())
+            setTimeout(() => wave.remove(), 1000)   // por si no hay animación (movimiento reducido)
+        })
+    </script>
+</body>
+
+</html>

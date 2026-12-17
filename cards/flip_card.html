@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tarjetas que giran</title>
+    <link rel="stylesheet" href="flip_card.css">
+</head>
+
+<body>
+    <main class="plans">
+        <!-- Cada tarjeta gira al pasar el ratón o al enfocarla con el teclado (tabindex="0"). -->
+        <article class="flip" tabindex="0" style="--c1: #22d3ee; --c2: #3b82f6">
+            <div class="flip__inner">
+                <div class="flip__face flip__front">
+                    <span class="flip__icon">🌱</span>
+                    <h2>Básico</h2>
+                    <p class="price">0 €<small>/mes</small></p>
+                    <p class="hint">Pasa el ratón para ver más</p>
+                </div>
+                <div class="flip__face flip__back">
+                    <h3>Incluye</h3>
+                    <ul>
+                        <li>1 proyecto</li>
+                        <li>500 MB de espacio</li>
+                        <li>Soporte por correo</li>
+                    </ul>
+                    <a href="#" class="btn">Empezar gratis</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="flip" tabindex="0" style="--c1: #a78bfa; --c2: #ec4899">
+            <div class="flip__inner">
+                <div class="flip__face flip__front">
+                    <span class="badge">Popular</span>
+                    <span class="flip__icon">🚀</span>
+                    <h2>Pro</h2>
+                    <p class="price">12 €<small>/mes</small></p>
+                    <p class="hint">Pasa el ratón para ver más</p>
+                </div>
+                <div class="flip__face flip__back">
+                    <h3>Incluye</h3>
+                    <ul>
+                        <li>Proyectos ilimitados</li>
+                        <li>50 GB de espacio</li>
+                        <li>Dominio propio</li>
+                        <li>Soporte prioritario</li>
+                    </ul>
+                    <a href="#" class="btn">Probar 14 días</a>
+                </div>
+            </div>
+        </article>
+
+        <article class="flip" tabindex="0" style="--c1: #fbbf24; --c2: #f97316">
+            <div class="flip__inner">
+                <div class="flip__face flip__front">
+                    <span class="flip__icon">🏢</span>
+                    <h2>Empresa</h2>
+                    <p class="price">49 €<small>/mes</small></p>
+                    <p class="hint">Pasa el ratón para ver más</p>
+                </div>
+                <div class="flip__face flip__back">
+                    <h3>Incluye</h3>
+                    <ul>
+                        <li>Todo lo de Pro</li>
+                        <li>Equipos y permisos</li>
+                        <li>Copias diarias</li>
+                    </ul>
+                    <a href="#" class="btn">Hablar con ventas</a>
+                </div>
+            </div>
+        </article>
+    </main>
+</body>
+
+</html>

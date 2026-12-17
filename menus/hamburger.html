@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú hamburguesa</title>
+    <link rel="stylesheet" href="hamburger.css">
+</head>
+
+<body>
+    <!-- El checkbox guarda si el menú está abierto; el label es el botón. Todo el efecto es CSS (:has y :checked). -->
+    <header class="bar">
+        <span class="logo">vini<b>.</b></span>
+        <label class="burger" aria-label="Abrir menú">
+            <input type="checkbox" id="menu">
+            <span></span><span></span><span></span>
+        </label>
+    </header>
+
+    <nav class="drawer" aria-label="Menú principal">
+        <a href="#" style="--i: 1">Inicio</a>
+        <a href="#" style="--i: 2">Proyectos</a>
+        <a href="#" style="--i: 3">Blog</a>
+        <a href="#" style="--i: 4">Sobre mí</a>
+        <a href="#" style="--i: 5">Contacto</a>
+    </nav>
+
+    <main class="content">
+        <h1>Menú hamburguesa</h1>
+        <p>Pulsa el icono: las líneas se convierten en una ✕ y el menú entra con los enlaces en cascada.</p>
+
+        <h2>Otras variantes del icono</h2>
+        <div class="variants">
+            <label class="burger arrow" aria-label="Variante flecha">
+                <input type="checkbox">
+                <span></span><span></span><span></span>
+            </label>
+            <label class="burger spin" aria-label="Variante giro">
+                <input type="checkbox">
+                <span></span><span></span><span></span>
+            </label>
+            <label class="burger squeeze" aria-label="Variante menos">
+                <input type="checkbox">
+                <span></span><span></span><span></span>
+            </label>
+        </div>
+    </main>
+</body>
+
+</html>
